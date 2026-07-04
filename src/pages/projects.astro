@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    name: 'Cloud Database platform for WCAI',
+    year: '2013',
+    points: [
+      'Controls AWS instances with MySQL databases, and stores large data files on S3. Lets researchers connect to the databases and download data files without understanding the underlying AWS architecture.',
+      'Multiple permission levels, email reminders, and organizational features.',
+      'Tests written in Cucumber and RSpec.',
+    ],
+  },
+  {
+    name: 'Senior Design Project',
+    year: '2013',
+    points: [
+      'Analyzed the readability of text by polling users on Mechanical Turk.',
+      'Created a model to determine the readability of a foreground color on a given background.',
+      'About 5,000 surveys and 300,000 comparisons were analyzed.',
+    ],
+  },
+  {
+    name: 'RubyMotion Calculator',
+    year: '2013',
+    points: [
+      'Calculator written in RubyMotion for iOS.',
+      'Used to teach a class on RubyMotion and test-driven development.',
+      'Tried using Pixate to simplify the design.',
+    ],
+  },
+  {
+    name: 'Penn CS Jobs',
+    year: '2013',
+    points: [
+      'A job board exclusively for Penn computer science students.',
+      'Helps students find interviews with companies that other CS students believe are credible.',
+      'Focused on improving my design skills using the Foundation framework.',
+    ],
+  },
+  {
+    name: 'Skein Word Tracking',
+    year: '2013',
+    points: [
+      'Used to create a rainbow table for the Skein hash.',
+      'Built for solving a hash related to an XKCD comic.',
+      'Stores the hash as 16 longs to allow for easy bitwise comparisons.',
+    ],
+  },
+  {
+    name: 'Emailr',
+    year: '2012',
+    points: [
+      'Built at the Fall 2012 PennApps hackathon.',
+      'A social network built inside email.',
+      'Uses SendGrid to process emails. Won the SendGrid prize.',
+    ],
+  },
+  {
+    name: 'P2PSearch',
+    year: '2012',
+    points: [
+      'An open-source distributed search engine built in Java over FreePastry.',
+      'Crawler, PageRank (Hadoop), Parser (NLTK), Distributed Storage (BerkeleyDB, Pastry).',
+    ],
+  },
+  {
+    name: 'Scheduler',
+    year: '2012',
+    points: [
+      'Built at the Spring 2012 CMU hackathon.',
+      'Schedules study time into an existing iCal given constraints.',
+    ],
+  },
+  {
+    name: 'GameUp',
+    year: '2011',
+    points: ['An iPhone app for social networking during sporting events.'],
+  },
+  {
+    name: 'Ambiance',
+    year: '2011',
+    points: [
+      'Awarded second place of 30 teams and a $1,000 cash prize at PennApps Mobile Hackathon 2011.',
+      'Written natively for iPhone, Android, and Windows Phone 7.',
+      'Let users upload pictures, audio files, or text and tie it to a Foursquare location.',
+    ],
+  },
+  {
+    name: 'Maplus',
+    year: '2010',
+    points: [
+      'Third place and a sponsored prize totaling $1,000 cash at PennApps Hackathon 2010.',
+      'Web and iPhone app letting users see if friends are attending an event and buy a ticket.',
+      'Backend runs an adsorption algorithm in Hadoop to recommend new bands for users.',
+    ],
+  },
+  {
+    name: 'Comma,Dot.',
+    year: '2010',
+    points: ['Won first place in the Tecathon competition.'],
+  },
+];
+---
+
+<BaseLayout title="Projects - Josh Wilson" description="Projects by Josh Wilson.">
+  <article class="post">
+    <header class="post-header">
+      <h1>Projects</h1>
+    </header>
+    <div class="entry-content">
+      {projects.map((p) => (
+        <div class="project">
+          <h3>{p.name} <span class="year">({p.year})</span></h3>
+          <ul>
+            {p.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </article>
+</BaseLayout>

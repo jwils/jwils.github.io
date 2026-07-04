@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSortedPosts } from '../utils/tags';
+import avatar from '../assets/avatar.png';
+
+const posts = await getSortedPosts();
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout
+  title="Josh Wilson"
+  description="Josh Wilson — software engineer writing about distributed systems, big data, and web apps."
+>
+  <section class="hero">
+    <Image class="hero__avatar" src={avatar} alt="Josh Wilson" width={176} height={176} densities={[1, 2]} />
+    <div>
+      <h1 class="hero__title">Hi, I’m Josh.</h1>
+      <p class="hero__lead">
+        Software engineer interested in distributed systems and big data. I write here about the
+        things I build and learn along the way.
+      </p>
+    </div>
+  </section>
+
+  <h2 class="section-label">Writing</h2>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="card">
+        <a class="card__link" href={`/blog/${post.data.permalink}/`}>
+          <time class="card__date" datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          <h3 class="card__title">{post.data.title}</h3>
+          {post.data.description && <p class="card__excerpt">{post.data.description}</p>}
+          {post.data.tags.length > 0 && (
+            <div class="tags">
+              {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+            </div>
+          )}
+          <span class="card__more">Read post →</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

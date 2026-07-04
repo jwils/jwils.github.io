@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import { getSortedPosts } from '../../utils/tags';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts(); // newest first
+  return posts.map((post, i) => ({
+    params: { slug: post.data.permalink },
+    props: {
+      post,
+      // newer post is at a lower index, older at a higher index
+      newer: i > 0 ? posts[i - 1] : null,
+      older: i < posts.length - 1 ? posts[i + 1] : null,
+    },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+
+<PostLayout
+  title={post.data.title}
+  date={post.data.date}
+  tags={post.data.tags}
+  description={post.data.description}
+  newer={newer}
+  older={older}
+>
+  <Content />
+</PostLayout>

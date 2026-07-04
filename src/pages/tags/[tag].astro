@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTags } from '../../utils/tags';
+
+export async function getStaticPaths() {
+  const tags = await getTags();
+  return tags.map(({ tag, slug, posts }) => ({
+    params: { tag: slug },
+    props: { tag, posts },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={`${tag} - Josh Wilson`} description={`Posts tagged ${tag}.`}>
+  <a class="back-link" href="/tags/">← All tags</a>
+  <h1 class="page-title">Posts tagged “{tag}”</h1>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="card">
+        <a class="card__link" href={`/blog/${post.data.permalink}/`}>
+          <time class="card__date" datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          <h3 class="card__title">{post.data.title}</h3>
+          {post.data.description && <p class="card__excerpt">{post.data.description}</p>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

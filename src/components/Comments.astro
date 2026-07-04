@@ -1,0 +1,40 @@
+---
+// giscus comments (https://giscus.app)
+//
+// SETUP (one-time): see SETUP-comments.md in the repo root.
+//   1. Make the GitHub repo public and enable the Discussions feature.
+//   2. Install the giscus app: https://github.com/apps/giscus
+//   3. Generate config at https://giscus.app and fill in the four IDs below.
+//
+// Until repo/category IDs are filled in, comments are disabled automatically.
+const GISCUS = {
+  repo: 'jwils/jwils.github.io',
+  repoId: '',          // e.g. 'R_kgD...'  (from giscus.app)
+  category: 'Comments',
+  categoryId: '',      // e.g. 'DIC_kwD...' (from giscus.app)
+};
+
+const enabled = GISCUS.repoId && GISCUS.categoryId;
+---
+
+{enabled && (
+  <section class="comments" aria-label="Comments">
+    <h2 class="section-label">Comments</h2>
+    <script
+      src="https://giscus.app/client.js"
+      data-repo={GISCUS.repo}
+      data-repo-id={GISCUS.repoId}
+      data-category={GISCUS.category}
+      data-category-id={GISCUS.categoryId}
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang="en"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+)}
